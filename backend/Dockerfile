@@ -1,13 +1,15 @@
 # backend/Dockerfile
 
-# Use an official Node.js runtime as a parent image
-FROM node:18-alpine
+# Use a highly specific and recent version of the Node 20 Alpine image
+FROM node:20.5.1-alpine3.20
+
+# Manually update the OS packages to install the latest security patches
+RUN apk update && apk upgrade
 
 # Set the working directory in the container
 WORKDIR /usr/src/app
 
 # Copy package.json and package-lock.json to the working directory
-# This takes advantage of Docker's layer caching.
 COPY package*.json ./
 
 # Install any needed packages
