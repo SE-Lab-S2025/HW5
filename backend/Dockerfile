@@ -1,7 +1,8 @@
 # backend/Dockerfile
 
-# Use a highly specific and recent version of the Node 20 Alpine image
-FROM node:20.5.1-alpine3.20
+# Use the official Long-Term Support (LTS) version of Node on Alpine.
+# This is a stable and secure choice.
+FROM node:lts-alpine
 
 # Manually update the OS packages to install the latest security patches
 RUN apk update && apk upgrade
