@@ -12,17 +12,16 @@ services:
 
   # The Backend Service
   backend:
-    build: ./backend # Tell Docker Compose to build the image from the ./backend directory
-    container_name: backend_service
+    build: ./backend
     depends_on:
-      - database # This service will not start until the 'database' service is ready
+      - database
     environment:
-      # Pass the database URL to our Node.js app
       - DATABASE_URL=mongodb://database:27017/tasksDB
-    ports:
-      - "3000" # Expose a port to see individual container instances if needed
+    expose:
+      - "3000"
     networks:
       - app-network
+
 
   # The Interface/Load Balancer Service
   interface:
